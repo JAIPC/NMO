@@ -1,0 +1,30 @@
+n = input("Enter number of Data point: ");
+for i= 1:1:n
+    x(i)= input("Enter value for elemet X: ");
+    y(i)= input("Enter value for elemet Y: ");
+end
+sx=0;
+sy=0;
+sx2=0;
+sx3=0;
+sx4=0;
+sxy=0;
+sx2y=0;
+for i= 1:1:n
+    sx = sx + x(i);
+    sy = sy + y(i);
+    sx2 = sx2 + x(i)*x(i);
+    sx3 = sx3 + x(i)*x(i)*x(i);
+    sx4 = sx4 + x(i)*x(i)*x(i)*x(i);
+    sxy = sxy + x(i)*y(i);
+    sx2y = sx2y + x(i)*x(i)*y(i);
+end
+fprintf("\nsx=%f\tsy=%f\tsx2=%f\tsx3=%f\n\tsx4=%f\tsxy=%f\tsx2y=%f",sx,sy,sx2,sx3
+,sx4,sxy,sx2y)
+A = [sx4 sx3 sx2; sx3 sx2 sx; sx2 sx n];
+B = [sx2y; sxy; sy];
+X = linsolve(A,B);
+a = X(1);
+b = X(2);
+c = X(3);
+fprintf("\ny=%0.2f*x^2+%0.2f*x+%0.2f",a,b,c);

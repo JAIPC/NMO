@@ -1,0 +1,108 @@
+% Input number of variables
+n = input("Enter no. of variables = ");
+ 
+% Input coefficient matrix A and constant vector B
+for i = 1:1:n
+    for j = 1:1:n
+        a(i,j) = input("a(i,j)=");
+    end
+    b(i) = input("b(i)=");
+end
+ 
+% Display input matrix and vector
+a;
+b;
+ 
+% Partial pivoting to improve convergence
+for i = 1:1:n-1
+    max = abs(a(i,i));
+    rn = i;
+ 
+    % Find maximum element in column
+    for k = i+1:1:n
+        if abs(a(k,i)) > max
+            max = abs(a(k,i));
+            rn = k;
+        end
+    end
+ 
+    % Swap rows if required
+    if rn ~= i
+        for j = 1:1:n
+            temp = a(i,j);
+            a(i,j) = a(rn,j);
+            a(rn,j) = temp;
+        end
+        temp = b(i);
+        b(i) = b(rn);
+        b(rn) = temp;
+    end
+end
+ 
+% Display modified matrix and vector
+a;
+b;
+acc = input("Enter required accuracy :- ");
+Error = 1;
+ 
+% Initialize old and new solution vectors
+Xold = zeros(n,1);
+Xnew = zeros(n,1);
+ 
+iteration = 0;
+ 
+% Print iteration table heading
+fprintf('\nIteration Table (Gauss-Seidel Method)\n');
+fprintf('-------------------------------------------------------------\n');
+fprintf('Iter\t');
+for i = 1:n
+    fprintf('x%d\t\t', i);
+end
+fprintf('Max Error\n');
+fprintf('-------------------------------------------------------------\n');
+ 
+% Gauss-Seidel Iteration Loop
+while Error > acc
+    iteration = iteration + 1;
+ 
+    % Store previous iteration values
+    for i = 1:1:n
+        Xold(i) = Xnew(i);
+    end
+ 
+    fprintf('%d\t', iteration);
+ 
+    % Compute new values using Gauss-Seidel formula
+    for i = 1:1:n
+        term = b(i);
+        for j = 1:1:n
+            if j ~= i
+                if j < i
+                    term = term - a(i,j)*Xnew(j);
+                else
+                    term = term - a(i,j)*Xold(j);
+                end
+            end
+        end
+ 
+        Xnew(i) = term / a(i,i);
+        e(i) = abs(Xold(i) - Xnew(i));
+ 
+        fprintf('%f\t', Xnew(i));
+    end
+ 
+    % Find maximum error
+    Error = e(1);
+ for i = 2:1:n
+        if Error < e(i)
+            Error = e(i);
+        end
+    end
+ 
+    fprintf('%f\n', Error);
+end
+ 
+% Display final solution
+for i = 1:1:n
+    fprintf("x(%d) = %f\n", i, Xnew(i));
+end

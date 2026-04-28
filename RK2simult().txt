@@ -1,0 +1,26 @@
+function rk2simult()
+x1 = input('Enter the lower limit value x1 = ');
+y1 = input('Enter the lower limit value y1 = ');
+z1 = input('Enter the lower limit value z1 = ');
+xn = input('Enter the upper limit value xn = ');
+h = input('Enter the steps size h = ');
+n = (xn - x1)/h;
+while x1 < xn
+ky1 = h*g(x1 , y1 , z1);
+kz1 = h*f(x1 , y1 , z1);
+ky2 = h*g(x1+h , y1+ky1 , z1+kz1);
+kz2 = h*f(x1+h , y1+ky1 , z1+kz1);
+ky = (ky1 + ky2)/2;
+kz = (kz1 + kz2)/2;
+y1 = y1 + ky;
+z1 = z1 + kz;
+x1 = x1 + h;
+end
+% fprintf('\n Value of xn is %0.4f', x1)
+% fprintf('\n Value of yn at xn is %0.4f', y1)
+fprintf('\n Approximate solution at x = %0.4f is y = %0.4f , z = %0.4f', x1, 
+y1, z1)
+function z_dash = f(x,y,z)
+z_dash = x*y;
+function y_dash = g(x,y,z)
+y_dash = z*y;

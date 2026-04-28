@@ -1,0 +1,17 @@
+n = input("Enter number of Data point: ");
+for i= 1:1:n
+    x(i)= input("Enter value for elemet X: ");
+    y(i)= input("Enter value for elemet Y: ");
+end
+Yg= input("Enter value of Yg: ");
+Xg= 0;
+for i=1:1:n
+    term= x(i);
+for j=1:1:n
+if j~=i
+            term = term * ((Yg - y(j)) / (y(i) - y(j)));
+end
+end
+    Xg = Xg + term;
+end
+fprintf("%f",Xg)

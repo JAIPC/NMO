@@ -1,0 +1,17 @@
+% Note: 'n' must be an even number.
+x1 = input("Enter the lower limit x1: ");
+xn = input("Enter the upper limit xn: ");
+n = input("Enter the number of intervals n (must be even): ");
+h = (xn - x1) / n;
+area = 0;
+% Loop increments by 2 because each parabola covers 2 sub-intervals
+for i = 1:2:n
+area = area + f(x1) + (4 * f(x1 + h)) + f(x1 + 2 * h);
+x1 = x1 + 2 * h;
+end
+I = (h * area) / 3;
+fprintf("Value of integration (Simpson's 1/3) is = %f\n", I);
+% Function definition 
+function y = f(x)
+y = log(x+1) + sin(2*x);
+end

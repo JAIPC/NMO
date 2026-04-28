@@ -1,0 +1,16 @@
+x1 = input("Enter the lower limit x1: ");
+xn = input("Enter the upper limit xn: ");
+n = input("Enter the number of intervals n (multiple of 3): ");
+h = (xn - x1) / n;
+area = 0;
+% Loop increments by 3 because each segment covers 3 sub-intervals
+for i = 1:3:n
+area = area + f(x1) + (3 * f(x1 + h)) + (3 * f(x1 + 2 * h)) + f(x1 + 3 * h);
+x1 = x1 + 3 * h;
+end
+I = (3 * h * area) / 8;
+fprintf("Value of integration (Simpson's 3/8) is = %f\n", I);
+% function defination
+function y = f(x)
+y = log(x+1)+sin(2*x);
+end

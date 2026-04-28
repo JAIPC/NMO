@@ -1,0 +1,19 @@
+function newtonraphson()
+x1 = input("Enter the inital guess x1:- ");
+acc = input("Enter accuracy:- ");
+x2 = x1 - (df(x1)/ddf(x1));
+while abs(x2-x1)>acc
+     x1 = x2;
+     x2 = x1 - (df(x1)/ddf(x1));
+end
+fprintf("Value for x2 :- %f", x2)
+end
+function y = f(x)
+y = x^4-x-10;
+end
+function y1 = df(x)
+y1 = 4*x^3-1;
+end
+function y2 = ddf(x)
+y2 = 12*x^2;
+end

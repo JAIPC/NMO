@@ -1,0 +1,25 @@
+% --- Input Section --
+x1 = input("Enter the lower limit (x1): ");
+xn = input("Enter the upper limit (xn): ");
+n = input("Enter the number of sub-intervals (n): ");
+% --- Calculation of Step Size --
+% h represents the width of each trapezoid
+h = (xn - x1) / n;
+% Initialize the area variable
+area = 0;
+% --- Trapezoidal Rule Loop --
+% The formula sums the area of 'n' trapezoids
+for i = 1:1:n
+% Summing the parallel sides of the trapezoids
+area = area + (f(x1) + f(x1 + h));
+% Move to the next interval
+x1 = x1 + h;
+end
+% Final Integration formula: I = (h/2) * Sum of sides
+I = (h * area) / 2;
+% --- Display Output --
+fprintf("Value of integration is = %f\n", I);
+% --- Function Definition --
+function y = f(x)
+y = log(x + 1) + sin(2*x);
+end

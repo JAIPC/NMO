@@ -1,0 +1,48 @@
+% Read number of variables
+n = input("Enter number of variables = ");
+ 
+% Loop to input tri-diagonal matrix coefficients and RHS vector
+for i=1:1:n
+    if i==1
+        % For first equation, lower diagonal element is zero
+        a(i)=0;
+        b(i)=input('enter b matrix elements = ');
+        c(i)=input('enter c matrix elements = ');
+    elseif i==n 
+        % For last equation, upper diagonal element is zero
+        a(i)=input('enter a matrix elements = ');
+        b(i)=input('enter b matrix elements = ');
+        c(i)=0;
+    else 
+        % For intermediate equations
+        a(i)=input('enter a matrix elements = ');
+        b(i)=input('enter b matrix elements = ');
+        c(i)=input('enter c matrix elements = ');
+    end 
+    % Input RHS vector element
+    d(i)=input('enter d matrix elements = ');
+end
+ 
+% Forward Elimination step of TDMA
+for i=2:1:n
+    % Calculate multiplier
+    m(i)= a(i)/b(i-1);
+    % Modify diagonal element
+    b(i)= b(i)-(m(i)*c(i-1));
+    % Modify RHS vector
+    d(i)= d(i)-(m(i)*d(i-1));
+end
+ 
+% Back Substitution step
+% Calculate last variable
+x(n) = d(n)/b(n); 
+ 
+% Calculate remaining variables
+for i= n-1:-1:1
+    x(i)= (d(i)-(c(i)*x(i+1)))/b(i);
+end
+ 
+% Display final solution
+for i=1:1:n
+fprintf("\n Below are the values %f",x(i))
+end

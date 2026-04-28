@@ -1,0 +1,38 @@
+%Input the assumed values
+function newtonraphson()
+x1 = input('Enter the initial guess x1 : ');
+acc = input('Enter accuracy: ');
+ 
+% check convergence criteria loop 
+while ((f(x1)*ddf(x1))/(df(x1)^2))>1
+    x1 = input('Enter the initial guess again x1: ');
+end
+ 
+x2 = x1 - f(x1)/df(x1);
+ 
+% table print
+fprintf('   x1              f(x1)           df(x1)        x2            abs(x2-x1)      
+')
+ 
+while abs(x2-x1)>acc
+    fprintf('\n%f\t%f\t%f\t%f\t%f\t%f',x1,f(x1),df(x1),x2,abs(x2-x1));
+    x1 = x2;
+    x2 = x1 - f(x1)/df(x1);
+end
+ 
+% Output 
+fprintf('\n Root of equation = %f ',x2);
+end
+ 
+%function defination 
+function y = f(x)
+  y = (8*(x^3))-(6*x)-1;
+end
+ 
+function y1 = df(x)
+  y1 = (24*(x^2))-(6);
+end
+ 
+function y2 = ddf(x)
+  y2 = 48*x;
+end
